@@ -1,6 +1,16 @@
-export const GRAPHQL_URL =
-  process.env.NEXT_PUBLIC_GRAPHQL_URL?.replace(/\/+$/, '') ||
-  'http://localhost:5000/graphql';
+function resolveGraphqlUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_GRAPHQL_URL?.trim().replace(/\/+$/, '');
+  if (explicit) return explicit;
+
+  const legacy = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, '');
+  if (legacy) {
+    return legacy.replace(/\/api\/v1$/, '') + '/graphql';
+  }
+
+  return 'http://localhost:5000/graphql';
+}
+
+export const GRAPHQL_URL = resolveGraphqlUrl();
 
 export class ApiError extends Error {
   status: number;
