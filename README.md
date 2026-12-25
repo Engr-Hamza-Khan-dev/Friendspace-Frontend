@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FriendSpace — Frontend
+
+A modern real-time messaging and AI group summarization web application built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Clerk**, **Ably**, and **GraphQL**.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 16.4.3 (App Router, Turbopack)
+- **UI & Styling**: React 19, TypeScript 5, Tailwind CSS v4, Radix UI (`@radix-ui/react-dialog`, `@radix-ui/react-checkbox`, `@radix-ui/react-navigation-menu`), Lucide Icons, Sonner
+- **Forms & Validation**: React Hook Form, Zod, `@hookform/resolvers`
+- **Authentication**: Clerk (`@clerk/nextjs`)
+- **API**: GraphQL (`POST /graphql` via `graphqlRequest` client)
+- **Real-Time**: Ably (`@ably/pubsub-device`)
+- **Media Uploads**: Cloudinary (signed uploads via backend `uploadImage` mutation)
+- **CI/CD**: GitHub Actions (`.github/workflows/ci-cd.yml`) + Vercel
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/                  # Next.js App Router pages (chats, friends, groups, ai-summary, settings, auth)
+├── components/           # Atomic design UI components (atoms, molecules, organisms, templates, ui)
+├── context/              # AppProvider (GraphQL hydration, Ably real-time, optimistic updates)
+├── data/                 # User registry & fallback demo data
+├── hooks/                # Custom React hooks
+├── lib/                  # GraphQL client (api-client.ts, api.ts), mappers.ts, realtime.ts, cloudinary.ts
+├── types/                # TypeScript interfaces
+└── proxy.ts              # Clerk route protection middleware
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Configure environment variables**:
+   Copy `.env.local.example` to `.env.local`:
+   ```env
+   NEXT_PUBLIC_GRAPHQL_URL=http://localhost:5000/graphql
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+   CLERK_SECRET_KEY=sk_test_...
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Start Next.js development server
+- `npm run build` — Build production bundle
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint
+- `npx tsc --noEmit` — Run TypeScript typecheck
